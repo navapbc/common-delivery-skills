@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply for benefits – Sample State Benefits (demo)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1b1b1b; background: #f4f5f7; }
+  .skip { position: absolute; left: 16px; top: -60px; background: #005ea2; color: #fff; padding: 10px 16px; border-radius: 4px; z-index: 10; }
+  .skip:focus { top: 12px; }
+  .demo-banner { background: #fff3cd; border-bottom: 1px solid #e0c97a; padding: 6px 24px; font-size: 14px; }
+  .now-testing { background: #1a4480; color: #fff; padding: 10px 24px; font-size: 17px; font-weight: 600; }
+  .now-testing:empty { display: none; }
+  header { background: #162e51; color: #fff; padding: 16px 24px; font-weight: 700; font-size: 20px; }
+  main { max-width: 640px; margin: 24px auto; background: #fff; padding: 28px 32px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  p.lede { margin: 0 0 20px; color: #444; }
+  .field { margin-bottom: 16px; }
+  label { display: block; font-weight: 600; margin-bottom: 4px; }
+  .hint { display: block; font-size: 15px; color: #555; margin-bottom: 4px; }
+  input { width: 100%; padding: 10px 12px; font-size: 18px; border: 2px solid #565c65; border-radius: 4px; }
+  input[aria-invalid="true"] { border-color: #b50909; }
+  .error { color: #b50909; font-weight: 600; font-size: 16px; margin-top: 4px; }
+  .error::before { content: "⚠ "; }
+  .error:empty { display: none; }
+  button { background: #005ea2; color: #fff; border: 0; padding: 12px 24px; font-size: 18px; font-weight: 600; border-radius: 4px; cursor: pointer; }
+  :focus-visible { outline: 4px solid #ffbe2e; outline-offset: 2px; }
+  #confirmation { display: none; border-left: 6px solid #00a91c; background: #ecf3ec; padding: 16px 20px; }
+  #confirmation h2 { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="demo-banner">Sample app for a demo. All data is made up.</div>
+<div class="now-testing" id="now-testing"></div>
+<header>Sample State Benefits</header>
+<main id="main">
+  <form id="apply" novalidate>
+    <h1>Apply for benefits</h1>
+    <p class="lede">Step 1 of 3: Contact information</p>
+    <div class="field">
+      <label for="first_name">First name</label>
+      <input id="first_name" name="first_name" autocomplete="given-name">
+      <div class="error" id="first_name-error"></div>
+    </div>
+    <div class="field">
+      <label for="last_name">Last name</label>
+      <input id="last_name" name="last_name" autocomplete="family-name">
+      <div class="error" id="last_name-error"></div>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email">
+      <div class="error" id="email-error"></div>
+    </div>
+    <div class="field">
+      <label for="phone">Phone number</label>
+      <span class="hint" id="phone-hint">For example, 555-010-1234</span>
+      <input id="phone" name="phone" type="tel" aria-describedby="phone-hint phone-error" autocomplete="tel">
+      <div class="error" id="phone-error"></div>
+    </div>
+    <button type="submit">Submit application</button>
+  </form>
+  <div id="confirmation" role="status">
+    <h2>Application received</h2>
+    <p>Thank you, <span id="conf-name"></span>. We'll email you within 2 business days.</p>
+  </div>
+</main>
+<script>
+  const t = new URLSearchParams(location.search).get("test");
+  if (t) document.getElementById("now-testing").textContent = "Now testing: " + t;
+
+  const form = document.getElementById("apply");
+  const rules = {
+    first_name: v => v ? "" : "Enter your first name",
+    last_name:  v => v ? "" : "Enter your last name",
+    email:      v => !v ? "Enter your email address" : /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? "" : "Enter an email address like name@example.com",
+    // Planted bug for the demo: only bare digits pass, although the hint shows dashes.
+    phone:      v => !v ? "Enter your phone number" : /^\d{10}$/.test(v) ? "" : "Enter a valid phone number",
+  };
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    let firstBad = null;
+    for (const [id, rule] of Object.entries(rules)) {
+      const input = document.getElementById(id);
+      const msg = rule(input.value.trim());
+      document.getElementById(id + "-error").textContent = msg;
+      input.setAttribute("aria-invalid", msg ? "true" : "false");
+      if (msg && !firstBad) firstBad = input;
+    }
+    if (firstBad) { firstBad.focus(); return; }
+    document.getElementById("conf-name").textContent = document.getElementById("first_name").value;
+    form.style.display = "none";
+    document.getElementById("confirmation").style.display = "block";
+  });
+</script>
+</body>
+</html>
