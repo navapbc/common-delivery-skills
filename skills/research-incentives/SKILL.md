@@ -42,6 +42,7 @@ Walk through these in order, checking off each one with the user. Give exact cli
 6. **Track receipts, using the 7-day rule.** Send the pre-filled receipt form right after paying. Many teams confirm before a 1:1 session ends.
    - **Day 3:** no receipt? Send a reminder (template B).
    - **Day 5:** still none? **Cancel the reward in Tremendous** and tell the participant (template C). After day 7 the reward can't be cancelled and the money is lost.
+   - Give the user a table of actual dates for each send date. If a day-3 or day-5 date falls on a weekend or holiday, move it **earlier** to the previous business day, never later.
    - Check each submission: correct event, amount **exactly** matching Tremendous and a recognizable name. Then put your name in the "Responsible Navanaut" column.
    - Don't pay anyone for a new session while they have an outstanding receipt.
 7. **Manage funds.** Check the Tremendous balance before and after funding, because other engagements may share it. Report unused funds to People Ops at the end of each quarter and **always by year end**. Funds don't roll over.
