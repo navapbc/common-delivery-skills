@@ -1,0 +1,8 @@
+# Install artifacts, recordings, and login sessions — never commit.
+node_modules/
+*.webm
+*.mp4
+storage_state*.json
+tmp/
+dist/
+.DS_Store
