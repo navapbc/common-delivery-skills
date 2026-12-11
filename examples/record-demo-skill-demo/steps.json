@@ -1,0 +1,11 @@
+{
+  "viewport": { "width": 1280, "height": 860 },
+  "steps": [
+    { "action": "wait", "ms": 7000 },
+    { "action": "goto", "url": "PAGE?s=2", "ms": 10000 },
+    { "action": "goto", "url": "PAGE?s=3", "ms": 9000 },
+    { "action": "goto", "url": "PAGE?s=4", "ms": 9000 },
+    { "action": "goto", "url": "PAGE?s=5", "ms": 12000 },
+    { "action": "goto", "url": "PAGE?s=6", "ms": 8000 }
+  ]
+}

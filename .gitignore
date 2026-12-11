@@ -9,3 +9,4 @@ dist/
 
 # Keep example demo videos in the repo.
 !examples/**/*.mp4
+!examples/**/*.webm

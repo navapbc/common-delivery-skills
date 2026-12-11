@@ -19,6 +19,7 @@ The standards, SOPs and tools behind this hub. Each entry says who it's for, how
 - **What it is:** an open-source (MIT) tool that lets an AI agent drive a web app in a real browser and save a sped-up MP4 video. Everything runs on your own computer, with no cloud recording service.
 - **Who it's for:** anyone using Claude Code or another agent that can run commands.
 - **How we use it:** the [record demo skill](../skills/record-demo/SKILL.md) includes a copy of the recorder and wraps it in plain-language steps. It also adds a "write me a script, I'll record it myself" mode for chat-only tools.
+- **See it in action:** [Record demo skill demo](../examples/record-demo-skill-demo/), a video of the skill going from request to finished clip.
 
 ## Research operations
 

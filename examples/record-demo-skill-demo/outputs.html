@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Record demo skill – from request to video</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1b1b1b; background: #f4f5f7; }
+  .note { background: #fff3cd; border-bottom: 1px solid #e0c97a; padding: 6px 32px; font-size: 14px; }
+  .bar { background: #162e51; color: #fff; padding: 14px 32px; }
+  .bar .n { opacity: .75; font-size: 14px; }
+  .bar b { display: block; font-size: 21px; }
+  section { display: none; padding: 20px 32px 40px; max-width: 1180px; }
+  section.on { display: block; }
+  .card { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); padding: 18px 22px; margin-bottom: 16px; }
+  .chat { border-left: 5px solid #005ea2; font-size: 18px; }
+  .chat.ai { border-left-color: #00a91c; }
+  .who { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #555; margin-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #c9ccd1; padding: 7px 10px; text-align: left; vertical-align: top; font-size: 15px; }
+  th { background: #eef0f3; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  code { background: #eef0f3; padding: 1px 5px; border-radius: 3px; font-size: 14px; }
+  pre { margin: 0; font-size: 14px; line-height: 1.5; }
+  .term { background: #1b1f24; color: #e6e6e6; border-radius: 8px; padding: 16px 20px; }
+  .term .ok { color: #7ee787; }
+  .term .dim { color: #8b949e; }
+  .check { font-size: 17px; line-height: 2; }
+  .tip { border-left: 6px solid #00a91c; background: #ecf3ec; padding: 10px 14px; margin-top: 12px; }
+  .lock { border-left: 6px solid #005ea2; background: #eef4fb; padding: 10px 14px; margin-top: 12px; }
+  video { max-height: 600px; max-width: 100%; margin: 0 auto; border-radius: 6px; border: 1px solid #c9ccd1; display: block; }
+  .big { font-size: 18px; }
+  h3 { margin: 0 0 8px; font-size: 18px; }
+  ol.qa { margin: 6px 0 0; padding-left: 22px; font-size: 17px; }
+  ol.qa li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="note">Sample app and made-up data. Everything shown ran on one computer, with no cloud service.</div>
+
+<!-- 1. Request -->
+<section id="s1">
+  <div class="bar"><span class="n">Record demo skill · 1 of 6</span><b>The PM asks for a demo in plain words</b></div>
+  <div class="card chat" style="margin-top:20px">
+    <div class="who">PM</div>
+    Record a demo of the new apply form for Thursday's sprint review.
+  </div>
+  <div class="card chat ai">
+    <div class="who">Skill: asks one question at a time</div>
+    <ol class="qa">
+      <li><b>Who's watching?</b> → Client program staff</li>
+      <li><b>Where is it running?</b> → Staging (here, a sample app). No production.</li>
+      <li><b>Does it need a login?</b> → No</li>
+      <li><b>Script, video or both?</b> → Both</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 2. Demo script -->
+<section id="s2">
+  <div class="bar"><span class="n">Record demo skill · 2 of 6</span><b>A demo script with a talk track. This works in any AI tool.</b></div>
+  <div class="card" style="margin-top:20px">
+    <p style="margin-top:0" class="big"><b>Opening:</b> "Applicants used to call to update their contact details. Now they enter them online in under a minute."</p>
+    <table>
+      <tr><th style="width:40px">#</th><th style="width:380px">Do this</th><th>Say this</th></tr>
+      <tr><td>1</td><td>Type "Jane" and "Testuser" in the name fields</td><td>"Clear labels that stay visible while you type."</td></tr>
+      <tr><td>2</td><td>Type "jane.testuser@example.com"</td><td>"Email is how we'll confirm, so we check the format right away."</td></tr>
+      <tr><td>3</td><td>Type "5550101234" in <b>Phone number</b></td><td>"Phone gives us a backup contact."</td></tr>
+      <tr><td>4</td><td>Click <b>Submit application</b></td><td>"One click to submit…"</td></tr>
+      <tr><td>5</td><td>Pause on "Application received"</td><td>"…and they know right away it worked. Questions?" ⏸</td></tr>
+    </table>
+    <div class="tip">✓ <b>Before you present:</b> made-up data ready · notifications off · other tabs closed · zoom at 110–125% · backup recording ready</div>
+  </div>
+</section>
+
+<!-- 3. Steps file -->
+<section id="s3">
+  <div class="bar"><span class="n">Record demo skill · 3 of 6</span><b>In Claude Code, the script becomes a steps file the browser can follow</b></div>
+  <div class="grid" style="margin-top:20px">
+    <div class="card">
+      <h3>The click path, in plain words</h3>
+      <table>
+        <tr><td>Type "Jane" in <b>First name</b></td></tr>
+        <tr><td>Type "Testuser" in <b>Last name</b></td></tr>
+        <tr><td>Type the email</td></tr>
+        <tr><td>Type the phone number</td></tr>
+        <tr><td>Click <b>Submit application</b></td></tr>
+        <tr><td>Wait for "Application received" and hold for 3 seconds</td></tr>
+      </table>
+      <div class="tip">You don't write this file. The skill writes it, and you can ask for changes in plain words, like "linger longer on the confirmation".</div>
+    </div>
+    <div class="card term">
+<pre><span class="dim">steps.json</span>
+{ "steps": [
+  { "action": "fill", "selector": "#first_name",
+    "value": "Jane" },
+  { "action": "fill", "selector": "#last_name",
+    "value": "Testuser" },
+  { "action": "fill", "selector": "#email",
+    "value": "jane.testuser@example.com" },
+  { "action": "fill", "selector": "#phone",
+    "value": "5550101234" },
+  { "action": "click", "text": "Submit application" },
+  { "action": "waitForSelector",
+    "selector": "#confirmation", "ms": 3000 }
+] }</pre>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Recording -->
+<section id="s4">
+  <div class="bar"><span class="n">Record demo skill · 4 of 6</span><b>It drives a real browser on your computer and records it</b></div>
+  <div class="grid" style="margin-top:20px">
+    <div class="card">
+      <h3>It checks the tools first</h3>
+      <div class="check">✓ Node.js<br>✓ ffmpeg (makes the MP4)<br>✓ Chromium browser (downloaded once)</div>
+      <p>If something's missing, it tells you what it is and asks before installing anything.</p>
+      <div class="lock">🔒 <b>Needs a login?</b> A browser window opens and <b>you</b> sign in. The AI never sees or types your password.</div>
+    </div>
+    <div class="card term">
+<pre><span class="dim">Recorder output (real run)</span>
+▶ wait
+▶ fill #first_name
+▶ fill #last_name
+▶ fill #email
+▶ fill #phone
+▶ click Submit application
+▶ waitForSelector #confirmation
+<span class="ok">Saved recording to tmp/record-demo/apply-form/clip.webm</span>
+
+<span class="ok">tmp/record-demo/apply-form/apply-form-demo.mp4</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Result -->
+<section id="s5">
+  <div class="bar"><span class="n">Record demo skill · 5 of 6</span><b>The result: a short video ready for the sprint review</b></div>
+  <div class="card" style="margin-top:20px">
+    <video src="clip/apply-form-demo.webm" autoplay muted loop playsinline></video>
+    <p style="margin-bottom:0">apply-form-demo · 9 seconds at 1.5× · no audio, so present it live with the talk track or add voice-over</p>
+  </div>
+</section>
+
+<!-- 6. Close -->
+<section id="s6">
+  <div class="bar"><span class="n">Record demo skill · 6 of 6</span><b>Two ways to use it</b></div>
+  <div class="grid" style="margin-top:20px">
+    <div class="card">
+      <h3>Any approved AI tool</h3>
+      <p class="big">Paste <code>prompts/record-demo.md</code>. You get the <b>demo script and talk track</b>, and record it yourself with Zoom, Teams or Cmd+Shift+5.</p>
+    </div>
+    <div class="card">
+      <h3>Claude Code</h3>
+      <p class="big">Open the hub and ask: <i>"Record a demo of …"</i>. You get the <b>script and the MP4</b>, made on your computer with no cloud service.</p>
+    </div>
+  </div>
+  <div class="card" style="text-align:center;font-size:17px">Get it from the <b>Common Delivery Skills hub</b>: <code>skills/record-demo</code>. The recorder is based on the open-source renuo/record-demo-agent-skill (MIT).</div>
+</section>
+
+<script>
+  const n = new URLSearchParams(location.search).get("s") || "1";
+  (document.getElementById("s" + n) || document.getElementById("s1")).classList.add("on");
+</script>
+</body>
+</html>

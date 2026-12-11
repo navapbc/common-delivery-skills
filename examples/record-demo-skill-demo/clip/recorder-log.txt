@@ -1,0 +1,9 @@
+▶ wait
+▶ fill #first_name
+▶ fill #last_name
+▶ fill #email
+▶ fill #phone
+▶ click Submit application
+▶ waitForSelector #confirmation
+Saved recording to tmp/record-demo/apply-form/clip.webm
+tmp/record-demo/apply-form/apply-form-demo.mp4
