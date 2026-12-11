@@ -1,0 +1,12 @@
+{
+  "viewport": { "width": 1280, "height": 800 },
+  "steps": [
+    { "action": "wait", "ms": 1500 },
+    { "action": "fill", "selector": "#first_name", "value": "Jane" },
+    { "action": "fill", "selector": "#last_name", "value": "Testuser" },
+    { "action": "fill", "selector": "#email", "value": "jane.testuser@example.com" },
+    { "action": "fill", "selector": "#phone", "value": "5550101234" },
+    { "action": "click", "text": "Submit application", "ms": 1500 },
+    { "action": "waitForSelector", "selector": "#confirmation", "ms": 3000 }
+  ]
+}
