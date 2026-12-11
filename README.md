@@ -58,6 +58,8 @@ Everything here works with **Claude**, **GitHub Copilot**, **ChatGPT**, **Micros
 | [**Record demo**](skills/record-demo/SKILL.md) | Turns "show the client the new form" into a demo script with timing and talk track. In Claude Code it can also record a polished video of the browser for you. | [renuo/record-demo-agent-skill](https://github.com/renuo/record-demo-agent-skill) (MIT) |
 | [**Research incentives**](skills/research-incentives/SKILL.md) | Walks you through approvals, the Eden request, W-9 checks, sending gift cards in Tremendous and tracking receipts. Drafts every message for you. | [Research Incentives SOP (Grants.gov)](https://navasage.atlassian.net/wiki/spaces/Grantsgov/pages/2956067182/Research+Incentives+SOP) |
 
+🎬 **See it in action:** [UAT skill demo](examples/uat-skill-demo/) is a 40-second video of the UAT skill writing a test script and catching a bug on a sample form. It also includes the sample form, so you can practice on it yourself.
+
 There's more in [`resources/`](resources/):
 
 - [Resource catalog](resources/catalog.md): the standards and tools behind each skill, plus other useful links
@@ -72,6 +74,7 @@ CLAUDE.md          ← extra notes for Claude
 prompts/           ← copy-paste versions for any chat AI
 skills/            ← the skills (one folder each)
 resources/         ← catalog of standards, guardrails
+examples/          ← worked examples and demo videos
 scripts/           ← helper scripts (Claude can run these for you)
 ```
 

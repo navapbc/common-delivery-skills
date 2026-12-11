@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UAT results, bug report and sign-off – uat-testing skill</title>
+<style>
+  body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1b1b1b; background: #fff; }
+  .bar { background: #162e51; color: #fff; padding: 14px 32px; font-size: 15px; }
+  .bar b { font-size: 18px; }
+  .wrap { padding: 18px 32px 40px; max-width: 1200px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  h2 { font-size: 20px; margin: 0 0 10px; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 16px; }
+  th, td { border: 1px solid #c9ccd1; padding: 6px 10px; text-align: left; vertical-align: top; font-size: 15px; }
+  th { background: #eef0f3; }
+  .pass { color: #00742a; font-weight: 700; }
+  .fail { color: #b50909; font-weight: 700; }
+  .na { color: #555; }
+  .card { border: 1px solid #c9ccd1; border-radius: 6px; padding: 14px 18px; }
+  .card h3 { margin: 0 0 8px; font-size: 17px; }
+  .rec { background: #fdecea; border-left: 6px solid #b50909; padding: 10px 14px; margin-bottom: 12px; font-size: 17px; }
+  ol { margin: 4px 0 8px; padding-left: 22px; }
+  p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="bar"><b>Step 3 · The skill turned the results into a bug report and sign-off</b></div>
+<div class="wrap">
+  <div>
+    <h2>Results</h2>
+    <table>
+      <tr><th>ID</th><th>Test</th><th>Result</th></tr>
+      <tr><td>UAT-01</td><td>Happy path submit</td><td class="pass">✓ Pass</td></tr>
+      <tr><td>UAT-02</td><td>Empty form shows clear errors</td><td class="pass">✓ Pass</td></tr>
+      <tr><td>UAT-03</td><td>Phone with dashes (format in the hint)</td><td class="fail">✗ Fail: BUG-1</td></tr>
+      <tr><td>K4</td><td>Skip link on first Tab</td><td class="pass">✓ Pass</td></tr>
+      <tr><td>K1 / K2</td><td>Keyboard only, visible focus</td><td class="pass">✓ Pass</td></tr>
+      <tr><td>F1 / F2</td><td>Visible labels, clear errors</td><td class="pass">✓ Pass</td></tr>
+      <tr><td>Z1</td><td>400% zoom</td><td class="na">Not tested (run by hand)</td></tr>
+    </table>
+    <div class="card">
+      <h3>BUG-1: Phone number rejected when typed with dashes, as the hint shows</h3>
+      <p><b>Severity:</b> Major. Applicants who follow the on-screen example can't continue.</p>
+      <p><b>Environment:</b> Sample app · Chromium · Desktop · Applicant</p>
+      <p><b>Steps to reproduce</b></p>
+      <ol>
+        <li>Fill in a valid name and email</li>
+        <li>Type "555-010-1234" in <b>Phone number</b></li>
+        <li>Click <b>Submit application</b></li>
+      </ol>
+      <p><b>Expected:</b> form is accepted (APPLY-101 AC2)</p>
+      <p><b>Actual:</b> "⚠ Enter a valid phone number"</p>
+      <p><b>How often:</b> every time</p>
+    </div>
+  </div>
+  <div>
+    <h2>UAT sign-off</h2>
+    <div class="rec"><b>❌ Not ready.</b> One must-pass test failed (BUG-1). Everything else passed.</div>
+    <table>
+      <tr><th></th><th>Count</th></tr>
+      <tr><td>Passed</td><td>5</td></tr>
+      <tr><td>Failed</td><td>1</td></tr>
+      <tr><td>Not tested</td><td>1</td></tr>
+    </table>
+    <table>
+      <tr><th>Open issue</th><th>Severity</th><th>Plan</th></tr>
+      <tr><td>BUG-1 Phone with dashes rejected</td><td>Major</td><td>Fix before release, then re-run UAT-03</td></tr>
+    </table>
+    <p><b>Not tested:</b> Z1, 400% zoom. To be checked by hand before sign-off.</p>
+    <p><b>Question for the product owner:</b> should international numbers be accepted?</p>
+    <p style="margin-top:18px;color:#444">Get it from the <b>Common Delivery Skills hub</b>: <code>skills/uat-testing</code> for Claude, or <code>prompts/uat-testing.md</code> for any approved AI tool.</p>
+  </div>
+</div>
+</body>
+</html>

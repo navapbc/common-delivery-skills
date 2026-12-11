@@ -9,6 +9,7 @@ The standards, SOPs and tools behind this hub. Each entry says who it's for, how
 - **What it is:** a free, open-source (MIT) list of 380+ web quality rules covering accessibility, performance, SEO, security and more. Each rule has a priority: Critical, High, Medium or Low.
 - **Who it's for:** developers and reviewers. Many accessibility and usability items can also be checked by anyone with a browser.
 - **How we use it:** the [UAT testing skill](../skills/uat-testing/SKILL.md) uses the **no-code** subset. These are checks a PM can do by clicking, zooming, tabbing and resizing. See [browser-checks.md](../skills/uat-testing/references/browser-checks.md).
+- **See it in action:** [UAT skill demo](../examples/uat-skill-demo/), a video plus a sample form to practice on.
 - **Hand to your dev team:** the full [Launch Checklist](https://frontendchecklist.io/checklists/launch-checklist) and [Accessibility Essentials](https://frontendchecklist.io/checklists/accessibility-essentials) for items that need code or developer tools.
 
 ## Demos
