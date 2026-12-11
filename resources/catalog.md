@@ -9,6 +9,7 @@ The standards, SOPs and tools behind this hub. Each entry says who it's for, how
 - **What it is:** a free, open-source (MIT) list of 380+ web quality rules covering accessibility, performance, SEO, security and more. Each rule has a priority: Critical, High, Medium or Low.
 - **Who it's for:** developers and reviewers. Many accessibility and usability items can also be checked by anyone with a browser.
 - **How we use it:** the [UAT testing skill](../skills/uat-testing/SKILL.md) uses the **no-code** subset. These are checks a PM can do by clicking, zooming, tabbing and resizing. See [browser-checks.md](../skills/uat-testing/references/browser-checks.md).
+- **See it in action:** [UAT skill demo](../examples/uat-skill-demo/), a video plus a sample form to practice on.
 - **Hand to your dev team:** the full [Launch Checklist](https://frontendchecklist.io/checklists/launch-checklist) and [Accessibility Essentials](https://frontendchecklist.io/checklists/accessibility-essentials) for items that need code or developer tools.
 
 ## Demos
@@ -18,6 +19,7 @@ The standards, SOPs and tools behind this hub. Each entry says who it's for, how
 - **What it is:** an open-source (MIT) tool that lets an AI agent drive a web app in a real browser and save a sped-up MP4 video. Everything runs on your own computer, with no cloud recording service.
 - **Who it's for:** anyone using Claude Code or another agent that can run commands.
 - **How we use it:** the [record demo skill](../skills/record-demo/SKILL.md) includes a copy of the recorder and wraps it in plain-language steps. It also adds a "write me a script, I'll record it myself" mode for chat-only tools.
+- **See it in action:** [Record demo skill demo](../examples/record-demo-skill-demo/), a video of the skill going from request to finished clip.
 
 ## Research operations
 
@@ -27,6 +29,7 @@ The standards, SOPs and tools behind this hub. Each entry says who it's for, how
 - **What it is:** Nava's step-by-step process for paying research participants with Tremendous. It covers approvals, Eden tickets, W-9s, sending rewards, tracking receipts and returning unused funds.
 - **Who it's for:** researchers, designers and PMs who run compensated research.
 - **How we use it:** the [research incentives skill](../skills/research-incentives/SKILL.md) generalizes the Grants.gov SOP so any project can use it with its own settings.
+- **See it in action:** [Research incentives demo](../examples/research-incentives-demo/), a video of the skill planning a made-up study.
 
 ---
 

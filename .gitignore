@@ -6,3 +6,7 @@ storage_state*.json
 tmp/
 dist/
 .DS_Store
+
+# Keep example demo videos in the repo.
+!examples/**/*.mp4
+!examples/**/*.webm

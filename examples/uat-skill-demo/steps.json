@@ -1,0 +1,126 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 7000
+    },
+    {
+      "action": "goto",
+      "url": "APP?test=UAT-01%20%C2%B7%20Happy%20path%20submit",
+      "ms": 1500
+    },
+    {
+      "action": "fill",
+      "selector": "#first_name",
+      "value": "Jane"
+    },
+    {
+      "action": "fill",
+      "selector": "#last_name",
+      "value": "Testuser"
+    },
+    {
+      "action": "fill",
+      "selector": "#email",
+      "value": "jane.testuser@example.com"
+    },
+    {
+      "action": "fill",
+      "selector": "#phone",
+      "value": "5550101234"
+    },
+    {
+      "action": "click",
+      "text": "Submit application"
+    },
+    {
+      "action": "waitForSelector",
+      "selector": "#confirmation",
+      "ms": 3500
+    },
+    {
+      "action": "goto",
+      "url": "APP?test=UAT-02%20%C2%B7%20Submit%20with%20every%20field%20empty",
+      "ms": 1500
+    },
+    {
+      "action": "click",
+      "text": "Submit application",
+      "ms": 4000
+    },
+    {
+      "action": "goto",
+      "url": "APP?test=UAT-03%20%C2%B7%20Phone%20with%20dashes%20(the%20format%20in%20the%20hint)",
+      "ms": 1500
+    },
+    {
+      "action": "fill",
+      "selector": "#first_name",
+      "value": "Jane"
+    },
+    {
+      "action": "fill",
+      "selector": "#last_name",
+      "value": "Testuser"
+    },
+    {
+      "action": "fill",
+      "selector": "#email",
+      "value": "jane.testuser@example.com"
+    },
+    {
+      "action": "fill",
+      "selector": "#phone",
+      "value": "555-010-1234"
+    },
+    {
+      "action": "click",
+      "text": "Submit application",
+      "ms": 5000
+    },
+    {
+      "action": "goto",
+      "url": "APP?test=K4%20%2B%20K1%20%C2%B7%20Keyboard%20only%3A%20skip%20link%20and%20visible%20focus",
+      "ms": 1500
+    },
+    {
+      "action": "press",
+      "key": "Tab",
+      "ms": 2000
+    },
+    {
+      "action": "press",
+      "key": "Tab",
+      "ms": 900
+    },
+    {
+      "action": "press",
+      "key": "Tab",
+      "ms": 900
+    },
+    {
+      "action": "press",
+      "key": "Tab",
+      "ms": 900
+    },
+    {
+      "action": "press",
+      "key": "Tab",
+      "ms": 900
+    },
+    {
+      "action": "press",
+      "key": "Tab",
+      "ms": 2000
+    },
+    {
+      "action": "goto",
+      "url": "RESULTS",
+      "ms": 9000
+    }
+  ]
+}

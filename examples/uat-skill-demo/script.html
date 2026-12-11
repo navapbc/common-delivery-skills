@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UAT test script – written by the uat-testing skill</title>
+<style>
+  body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1b1b1b; background: #fff; }
+  .bar { background: #162e51; color: #fff; padding: 14px 32px; font-size: 15px; }
+  .bar b { font-size: 18px; }
+  .wrap { padding: 20px 32px 40px; max-width: 1200px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  .story { background: #f0f4fa; border-left: 5px solid #005ea2; padding: 10px 16px; margin: 12px 0 18px; }
+  .story ul { margin: 4px 0 0; padding-left: 20px; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 22px; }
+  th, td { border: 1px solid #c9ccd1; padding: 7px 10px; text-align: left; vertical-align: top; font-size: 15px; }
+  th { background: #eef0f3; }
+  h2 { font-size: 19px; margin: 18px 0 8px; }
+  .tag { background: #b50909; color: #fff; border-radius: 3px; padding: 1px 6px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="bar"><b>Step 1 · The uat-testing skill wrote this test script</b> &nbsp;from one user story and its acceptance criteria</div>
+<div class="wrap">
+  <h1>UAT test script: Benefits application, step 1 (contact information)</h1>
+  <div class="story"><b>APPLY-101:</b> As an applicant, I can enter my contact information so the agency can reach me.
+    <ul>
+      <li>AC1: All four fields are required, and each missing field shows a clear error.</li>
+      <li>AC2: Phone accepts common formats, such as 555-010-1234, (555) 010-1234 and 5550101234.</li>
+      <li>AC3: After submitting, I see a confirmation that includes my name.</li>
+    </ul>
+  </div>
+  <h2>Functional tests</h2>
+  <table>
+    <tr><th>ID</th><th>Priority</th><th>Steps</th><th>Expected result</th><th>Result</th></tr>
+    <tr><td>UAT-01</td><td><span class="tag">Must pass</span></td><td>Fill in "Jane", "Testuser", "jane.testuser@example.com" and "5550101234". Click <b>Submit application</b>.</td><td>"Application received… Thank you, Jane."</td><td></td></tr>
+    <tr><td>UAT-02</td><td><span class="tag">Must pass</span></td><td>Leave all fields empty. Click <b>Submit application</b>.</td><td>Each field shows its own error next to it, and the cursor moves to the first one.</td><td></td></tr>
+    <tr><td>UAT-03</td><td><span class="tag">Must pass</span></td><td>Same as UAT-01, but type the phone as "555-010-1234" (the format in the hint).</td><td>The form is accepted and the confirmation appears.</td><td></td></tr>
+  </table>
+  <h2>Browser quality checks (from the Front-End Checklist)</h2>
+  <table>
+    <tr><th>ID</th><th>Check</th><th>How to check</th><th>Result</th></tr>
+    <tr><td>K4</td><td>"Skip to main content" link</td><td>Load the page and press Tab once.</td><td></td></tr>
+    <tr><td>K1 / K2</td><td>Keyboard only, visible focus</td><td>Tab through every field and the button.</td><td></td></tr>
+    <tr><td>F1 / F2</td><td>Visible labels, clear errors</td><td>Check the labels, then submit with fields empty.</td><td></td></tr>
+  </table>
+</div>
+</body>
+</html>
