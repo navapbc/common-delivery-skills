@@ -58,7 +58,9 @@ Everything here works with **Claude**, **GitHub Copilot**, **ChatGPT**, **Micros
 | [**Record demo**](skills/record-demo/SKILL.md) | Turns "show the client the new form" into a demo script with timing and talk track. In Claude Code it can also record a polished video of the browser for you. | [renuo/record-demo-agent-skill](https://github.com/renuo/record-demo-agent-skill) (MIT) |
 | [**Research incentives**](skills/research-incentives/SKILL.md) | Walks you through approvals, the Eden request, W-9 checks, sending gift cards in Tremendous and tracking receipts. Drafts every message for you. | [Research Incentives SOP (Grants.gov)](https://navasage.atlassian.net/wiki/spaces/Grantsgov/pages/2956067182/Research+Incentives+SOP) |
 
-🎬 **See it in action:** [UAT skill demo](examples/uat-skill-demo/) is a 40-second video of the UAT skill writing a test script and catching a bug on a sample form. It also includes the sample form, so you can practice on it yourself.
+🎬 **See it in action:**
+- [UAT skill demo](examples/uat-skill-demo/) is a 40-second video of the UAT skill writing a test script and catching a bug on a sample form. It also includes the sample form, so you can practice on it yourself.
+- [Research incentives demo](examples/research-incentives-demo/) is a 57-second video of the incentives skill planning a made-up study. It builds the timeline and the Eden draft, holds a payment that would go past the W-9 cut-off, plans receipt dates and drafts participant emails.
 
 There's more in [`resources/`](resources/):
 

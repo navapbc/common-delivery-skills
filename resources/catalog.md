@@ -28,6 +28,7 @@ The standards, SOPs and tools behind this hub. Each entry says who it's for, how
 - **What it is:** Nava's step-by-step process for paying research participants with Tremendous. It covers approvals, Eden tickets, W-9s, sending rewards, tracking receipts and returning unused funds.
 - **Who it's for:** researchers, designers and PMs who run compensated research.
 - **How we use it:** the [research incentives skill](../skills/research-incentives/SKILL.md) generalizes the Grants.gov SOP so any project can use it with its own settings.
+- **See it in action:** [Research incentives demo](../examples/research-incentives-demo/), a video of the skill planning a made-up study.
 
 ---
 
