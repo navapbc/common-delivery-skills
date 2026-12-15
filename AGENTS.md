@@ -39,6 +39,7 @@ Each skill lives in `skills/<name>/SKILL.md`. When a request matches a skill, re
 4. **Never send money, gift cards or messages for the user.** You may draft them. The user reviews and sends.
 5. **Test environments by default.** Run UAT checks and demo recordings against staging or test sites. Use production only when the user confirms in plain words that it is safe.
 6. **Point to the source of truth.** If a skill summarizes a Nava SOP and the SOP may have changed, link to it and tell the user to check the current version.
+7. **A person checks accessibility.** When you helped build or change a screen, remind the user that a person must check it with a keyboard only and a screen reader before it's accepted (browser checks K1, K2 and C6 in [`skills/uat-testing/references/browser-checks.md`](skills/uat-testing/references/browser-checks.md)). Automated checks alone aren't enough.
 
 ## Working in this repo (for contributors)
 
