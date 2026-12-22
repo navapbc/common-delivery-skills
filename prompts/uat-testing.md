@@ -54,8 +54,57 @@ The GitHub Copilot app can drive Chrome through the [GitHub Copilot extension](h
 
 ### Set it up once
 
-1. Install Node.js 22 or later and Chrome 127 or later. For recordings you also need ffmpeg.
-2. Install the GitHub Copilot extension from the Chrome Web Store.
+1. **Install the basics.** Browser use needs three things on your computer: the Copilot app, Chrome and Node.js. Recordings (prompt 4) need two more: Homebrew and ffmpeg. Check each one first; you may already have it. These steps are for a Mac, and you don't need to be a developer to follow them.
+
+<details>
+<summary>How to check for and download each one</summary>
+
+**First: how to use Terminal**
+
+- **Open it:** press Cmd+Space, type *Terminal* and press Return. A window with a blinking cursor opens.
+- **Run a command:** type it, or copy it from this page and paste with Cmd+V. Then press Return.
+- **Passwords:** if it asks for a password, type your Mac login password and press Return. Nothing shows on screen while you type. That's normal.
+- **When it's done** you'll see the blinking cursor again. You can close the window.
+
+| What | Why | Check if you have it | How to get it |
+| --- | --- | --- | --- |
+| GitHub Copilot app | Runs the prompts and drives the browser | Look in your Applications folder for *GitHub Copilot*. If it offers an update, take it | Download the Mac installer from the app's [latest release on GitHub](https://github.com/github/app/releases/latest): `GitHub-Copilot-darwin-arm64.dmg` for Apple Silicon Macs, `GitHub-Copilot-darwin-x64.dmg` for Intel ones. Apple menu › About This Mac tells you which: "Chip: Apple M…" means Apple Silicon. Open the file, drag the app into Applications, open it and sign in with your Nava GitHub account. Copilot seats come automatically with Nava's engineering group; anyone else asks their lead |
+| Google Chrome 127 or later | The browser Copilot drives | In Chrome, open the Chrome menu (three dots, top right) › Help › About Google Chrome. It shows the version and updates itself | Download from [google.com/chrome](https://www.google.com/chrome/), open the file and drag Chrome into Applications |
+| Node.js 22 or later | Copilot uses it to run the browser plugin | In Terminal, run `node -v`. You need v22 or higher. "command not found" means it isn't installed | Go to [nodejs.org/en/download](https://nodejs.org/en/download), choose the LTS version and the macOS Installer (.pkg). Open the downloaded file and click Continue until it finishes. Then close Terminal, open it again and check |
+| Homebrew | A free installer for tools like ffmpeg. Only needed for recordings | In Terminal, run `brew --version`. "command not found" means it isn't installed | Follow "Install Homebrew" below. About 10 to 15 minutes, most of it waiting |
+| ffmpeg | Turns the recording into an MP4 and a GIF. Only needed for recordings | In Terminal, run `ffmpeg -version` | Once Homebrew is installed, follow "Install ffmpeg" below |
+
+**Install Homebrew**
+
+1. Open Terminal. Copy this command (it's the one on [brew.sh](https://brew.sh)), paste it and press Return.
+
+   ```bash
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   ```
+
+2. When it asks for a password, type your Mac login password (nothing shows) and press Return.
+3. When it says "Press RETURN to continue", press Return.
+4. If a box pops up asking to install the command line developer tools, choose Install and agree. This part can take several minutes.
+5. When it finishes, look for **Next steps** near the end. On newer Macs it lists two or three lines to run, starting with `echo` and `eval`. Copy those lines exactly as Terminal shows them, paste them and press Return. Skip this if there are no next steps.
+6. Close Terminal, open it again and run `brew --version`. A version number means it worked.
+
+Homebrew needs an administrator account on your Mac. If it says you aren't an administrator, or your Nava laptop blocks the install, ask Nava IT through Eden. Don't work around it.
+
+**Install ffmpeg**
+
+1. In Terminal, copy this, paste it and press Return. It downloads for a few minutes.
+
+   ```bash
+   brew install ffmpeg
+   ```
+
+2. Run `ffmpeg -version`. Text starting "ffmpeg version" means it worked.
+
+Playwright, the tool that records the browser, needs no download of its own: the record-demo skill installs it the first time, about 100 MB, after asking you. You can also ask Copilot to install any of these; it asks before installing anything, and you type any password yourself. On Windows, use the Windows installers on the Chrome and Node.js pages, and ask Nava IT about ffmpeg.
+
+</details>
+
+2. **Add the extension.** In Chrome, open the [GitHub Copilot extension](https://chromewebstore.google.com/detail/github-copilot/hblomdgalaelcilcdepgohfcogjiijhe) in the Chrome Web Store (it's published by GitHub) and choose Add to Chrome, then Add extension. To find it again, click the puzzle-piece icon at the top right of Chrome and pin it.
 3. In the Copilot app, open Settings › Computer Use. Turn on **Enable Computer Use**, then **Enable Browser Use**. Both are off by default.
 4. In the extension's site permissions, allow the test site and block everything else. Use a Chrome profile that is signed in to the test site only: Copilot can act on any site where you're signed in.
 
