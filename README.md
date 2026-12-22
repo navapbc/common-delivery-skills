@@ -28,6 +28,7 @@ Everything here works with **Claude**, **GitHub Copilot**, **ChatGPT**, **Micros
 | I want to… | Open this prompt |
 | --- | --- |
 | Plan UAT, write test cases, check a page or log a bug | [prompts/uat-testing.md](prompts/uat-testing.md) |
+| Run UAT in Chrome with the GitHub Copilot app, and record it | [prompts/uat-testing.md](prompts/uat-testing.md#run-uat-in-chrome-with-the-github-copilot-app) |
 | Write a demo script and talk track for a client demo | [prompts/record-demo.md](prompts/record-demo.md) |
 | Work through research incentives step by step | [prompts/research-incentives.md](prompts/research-incentives.md) |
 
