@@ -235,3 +235,165 @@ Leave the decision blank. The PM decides.
 | Teams | MP4 | Follows the client's Teams setup | Use the client's channel and their rules for files |
 
 A GIF has no sound or captions. Always send the written steps and the result table with it.
+
+## Check accessibility with the GitHub Copilot app
+
+The UAT prompts add a few accessibility checks to each test script. These go further: six prompts that check one page with the keyboard, at high zoom and on a narrow screen, read its structure, record what happens as a video and a GIF, and write up the issues. They use Nava's [Accessibility at Nava](https://navasage.atlassian.net/wiki/spaces/AAN/overview) guide and the [no-code browser checks](../skills/uat-testing/references/browser-checks.md) in the UAT skill. Copilot finds and shows the problems. A person still tests with a screen reader and signs off.
+
+> **Check before you use it on a project.** The same rules as the UAT prompts above apply: browser use is Tier D until Nava IT reviews it, and you need the client's and the PM's OK before it touches their test site. Manual accessibility testing is still required; these prompts help with it and never replace it. Nava's [accessibility guide](https://navasage.atlassian.net/wiki/spaces/AAN/overview) recommends Axe for automated scans, but the [AI Tool Use Policy](https://navasage.atlassian.net/wiki/spaces/NH/pages/763494410/AI+Tool+Use+Policy) lists Axe as Tier C, and it isn't clear whether that means the open-source library. Ask in #ai or #accessibility before using it.
+
+### Set it up once
+
+It's the same setup as UAT: the Copilot app, Chrome, Node.js, the extension with browser use turned on, and Homebrew and ffmpeg for the videos. Follow [Set it up once](#set-it-up-once) above. For the screen reader recording you also need VoiceOver, which comes with every Mac.
+
+### What Copilot can and can't check
+
+| Check | Copilot | A person |
+| --- | --- | --- |
+| Keyboard only and visible focus | Tabs through the page, notes focus order, traps and hidden focus, and records it | Watches the video and confirms |
+| Zoom, reflow and text spacing | Checks 200% and 400% zoom, 320 pixels wide and wider text spacing; screenshots and records | Confirms anything borderline |
+| Forms and errors | Submits with empty and wrong made-up data and checks the messages | Judges whether the messages are clear |
+| Headings, labels, link names, alt text | Reads the accessibility tree and lists what's missing | Judges whether names and alt text make sense |
+| Screen reader | Can't listen like a user. Turns a person's recording into an MP4 and a GIF | Tests with VoiceOver or NVDA and records it |
+| Phones | Can make the page phone-sized, but that isn't a real phone | Tests on a real phone. Phone simulators haven't been tried yet |
+| Sign-off | Never | Always |
+
+### Try it first: a practice run on a W3C demo
+
+Before you check a real page, try this on W3C's [Before and After Demonstration](https://www.w3.org/WAI/demos/bad/), a public site built with accessibility problems on purpose, so you know Copilot should find some. It only reads pages, so it needs no sign-in and no real data.
+
+- **Get ready.** Open a Copilot app session in a new, empty folder, for example `a11y-practice` on your Desktop. Allow `w3.org` in the extension's site permissions.
+- **Stay signed out.** Use a Chrome profile that's signed in to nothing.
+- **Find the files.** If you start a chat without picking a folder, Copilot saves everything in a hidden folder. Ask it to move them, for example: "Move the MP4, GIF and screenshots to ~/Documents/Copilot." See [Saving files where you want them](#saving-files-where-you-want-them).
+
+**Practice 1: keyboard check with screenshots**
+
+```text
+Run a quick practice accessibility check in Chrome. Don't sign in to anything or submit any form.
+
+Page: https://www.w3.org/WAI/demos/bad/before/home.html
+This is a W3C demo page with accessibility problems on purpose.
+
+Using the keyboard only (no clicks):
+1. Press Tab from the top of the page, up to 20 times. At each stop, note what has focus and whether you can see the focus outline.
+2. Check whether a "skip to main content" link appears on the first Tab.
+3. Zoom the page to 200%. Is anything cut off or overlapping?
+4. List the page's headings in order, and any images with no alt text.
+
+Take a screenshot of each problem and save it in this folder as issue-1.png, issue-2.png and so on.
+Then give me a table: check, what happened, Pass or Fail, and the WCAG success criterion it relates to.
+```
+
+**Practice 2: make the video and GIF**
+
+```text
+Now record the keyboard check as a video. Browser use can't record, so use Playwright instead.
+Ask me before you install anything.
+Playwright starts recording before the first page loads, so cut any blank frames from the start. Check that the first frame of each file shows the page, not a white screen.
+Run it in a visible browser at 1280x720. Press Tab about once a second, up to 20 times.
+Show a caption bar at the bottom with the Tab number and what has focus, for example "Tab 4 · link · Home".
+When focus can't be seen, pause 2 seconds and show "Issue: focus not visible" in the caption.
+Save the video as a11y-practice.mp4 (H.264, under 10 MB).
+Also make a11y-practice.gif with ffmpeg (about 800px wide, under 10 MB).
+Tell me where both files are when you're done.
+```
+
+What to expect: a table with several fails, such as no skip link, images without alt text or weak focus, and screenshots in the folder. The video and GIF show focus moving and where it disappears. To compare, run both again with `before` changed to `after` in the URL; most fails should turn into passes. If the demo page has moved, start from the demo's home page and pick the Before version. This is only a trial run: a person still does the screen reader test.
+
+**What you get.** A real run of Practice 2, 32 seconds. The caption bar names each Tab stop, and turns red when focus leaves the page content.
+
+![W3C's inaccessible demo page. A caption bar names each Tab stop, from Tab 1, a link to skip to the demo page, to Tab 14, the quick menu. From Tab 15 the bar turns red and reads: focus left the page content.](../examples/copilot-a11y-practice/a11y-practice.gif)
+
+### The six prompts
+
+Run them in one Copilot app session, in a folder for this page, in order. Replace the parts in square brackets. If browser use won't press keys on your setup, prompt 5's Playwright script does the same keyboard pass.
+
+#### 1. Plan the checks for a page
+
+```text
+Use Nava's Accessibility at Nava guide (WCAG 2.1 AA and Section 508 are the minimum) and the no-code browser checks in the UAT testing skill from navapbc/common-delivery-skills.
+Page or story to check: [test site URL, or the story and its acceptance criteria].
+The client's accessibility target, if they've set one: [paste, or say WCAG 2.1 AA].
+Write an accessibility test plan for this page. Split it into checks you can run in the browser (keyboard and focus, zoom and reflow, forms and errors, page structure) and checks a person must do (screen reader, a real phone, judgment calls such as whether alt text makes sense).
+Give each check its WCAG success criterion and its browser-check ID (K1, Z1 and so on).
+Use made-up test data only.
+```
+
+#### 2. Keyboard pass in Chrome
+
+```text
+In Chrome, on [test site URL] only, check the page with the keyboard alone. Don't click.
+Press Tab from the top of the page to the end, then Shift+Tab back. Open each menu, dialog and form control with Enter or Space, and close dialogs with Esc.
+At each stop, note what has focus, whether you can see the focus outline, and whether the order follows the reading order.
+Flag anything you can't reach or use, focus you can't see, focus that gets stuck, focus hidden behind a sticky header, and dialogs that don't send focus back when they close.
+Take a screenshot of every problem. Then give me a table: check, WCAG criterion, what happened, Pass or Fail.
+```
+
+#### 3. Zoom, reflow and form errors
+
+```text
+On the same page, check these and add the rows to the table. Use Playwright for anything you can't do in the browser directly, and ask me before installing it.
+- Zoom to 200% and 400%. Is everything still there and usable, scrolling up and down only?
+- Make the page 320 pixels wide. Does content reflow with no sideways scrolling?
+- Increase text spacing: line height 1.5, letter spacing 0.12em, word spacing 0.16em, paragraph spacing 2em. Is any text cut off or overlapping?
+- Submit each form empty, then with wrong formats, using made-up data. Does each error say what's wrong and how to fix it, sit next to its field, and use more than color?
+Screenshot each failure.
+```
+
+#### 4. Check the page structure
+
+```text
+Use Playwright to read the page's accessibility tree (its aria snapshot) and list:
+- the heading outline: one h1, no skipped levels
+- the landmarks: header, navigation, main, footer
+- every form field and its label
+- every button and link and its name
+- every image and its alt text
+Flag missing labels, empty or vague names such as "click here" or "learn more", images with no alt text, and anything you can't name.
+This shows roughly what a screen reader gets, not what it says. Don't run axe or any other scanner until the team confirms it's allowed.
+```
+
+#### 5. Record the video and GIF
+
+```text
+Write a Playwright script I can rerun that records the keyboard pass on [test site URL] as a video. Ask me before installing anything.
+- Viewport 1280×720. About 1 second per key press so a viewer can follow.
+- Show a caption bar at the bottom with the step number, the key pressed, and the focused element's role and name, for example "Tab 4 · button · Continue".
+- At each failure from the table, pause 2 seconds and show "Issue: [short description]" in the caption.
+- Record it twice: once as the page really looks, so its own focus style (or the lack of one) shows, and once with a thick, high-contrast outline added around whatever has focus.
+- Then record a short clip at 400% zoom and one at 320 pixels wide.
+- Put "Test site, made-up data" on the first frame of each.
+Playwright starts recording before the first page loads, so cut any blank frames from the start. Check that the first frame of each file shows the page, not a white screen.
+Save keyboard-pass.mp4 and reflow.mp4 (H.264, under 10 MB each). Make keyboard-pass.gif with ffmpeg (about 800 pixels wide, under 10 MB).
+Tell me where the files are.
+```
+
+#### 6. Write up the issues
+
+```text
+For each failure, write a bug report: title, page, WCAG success criterion and level, who it affects (keyboard, screen reader, low vision, cognitive), steps to reproduce, expected and actual result, and severity. Point to the GIF or the time in the video where it shows.
+Then list what a person still has to check before this page can pass: a screen reader (VoiceOver or NVDA), a real phone, and anything you weren't sure of.
+Don't mark the page as passing. A person signs it off.
+```
+
+### Record a screen reader test
+
+Copilot can't do this part, but it can turn your recording into a video and a GIF to share.
+
+1. **Turn on VoiceOver.** Press Cmd+F5. To see what it says on screen, open VoiceOver Utility › Visuals and turn on the caption panel. Then the video makes sense without sound.
+2. **Start recording.** Press Cmd+Shift+5, choose Record Selected Portion, drag a box around the browser and click Record.
+3. **Test the page.** Use the screen reader steps in Nava's [screen reader testing](https://navasage.atlassian.net/wiki/spaces/AAN/pages/1182466056/Screen+reader+testing) page. Say out loud, or note down, anything that's confusing.
+4. **Stop.** Click the stop button in the menu bar. The recording is saved to your Desktop as a .mov file. Move it into the Copilot session's folder.
+5. **Turn it into an MP4 and a GIF** with this prompt:
+
+```text
+Here is a screen recording of a VoiceOver test: [file name].mov in this folder.
+Trim it to [start time] to [end time].
+Make an MP4 (H.264, under 10 MB) and a GIF (about 800 pixels wide, under 10 MB) with ffmpeg. Ask me before installing anything.
+Add a 2-second title card: "[page name] · VoiceOver · test site, made-up data".
+Tell me where the files are.
+```
+
+### Sending the videos
+
+The same as UAT recordings: a GIF in the pull request, an MP4 by email with the steps written out, and the client's own rules for Teams. See [Sending the recording](#sending-the-recording) above. Give every GIF alt text that says what it shows and which issue.

@@ -64,6 +64,7 @@ Everything here works with **Claude**, **GitHub Copilot**, **ChatGPT**, **Micros
 - [Record demo skill demo](examples/record-demo-skill-demo/) is a 58-second video, made with the skill itself, that goes from "record a demo of the apply form" to a demo script, a steps file, a local recording and the finished clip.
 - [Research incentives demo](examples/research-incentives-demo/) is a 57-second video of the incentives skill planning a made-up study. It builds the timeline and the Eden draft, holds a payment that would go past the W-9 cut-off, plans receipt dates and drafts participant emails.
 - [Copilot UAT practice run](examples/copilot-uat-practice/) is a 14-second video and GIF from the GitHub Copilot app's practice UAT run on a public GitHub repo, from the prompts in `prompts/uat-testing.md`.
+- [Copilot accessibility practice run](examples/copilot-a11y-practice/) is a 32-second video and GIF of the GitHub Copilot app tabbing through W3C's inaccessible demo page, with a caption naming each focus stop, from the accessibility prompts in `prompts/uat-testing.md`.
 
 There's more in [`resources/`](resources/):
 
