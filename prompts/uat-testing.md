@@ -116,6 +116,7 @@ Before you use the prompts on a real story, try the tool on [octocat/Hello-World
 
 - **Get ready.** Open a Copilot app session in a new, empty folder, for example `uat-practice` on your Desktop. Allow `github.com` in the extension's site permissions.
 - **Stay signed out.** Use a Chrome profile that isn't signed in to GitHub. Copilot can act on any site where you're signed in.
+- **Find the files.** If you start a chat without picking a folder, Copilot saves everything in a hidden folder. Ask it to move them, for example: "Move the MP4, GIF and screenshots to ~/Documents/Copilot." See [Saving files where you want them](#saving-files-where-you-want-them).
 
 **Practice 1: run the test and take screenshots**
 
@@ -148,6 +149,23 @@ Tell me where both files are when you're done.
 ```
 
 What to expect: Chrome opens and walks through the steps, and you get a pass/fail table and four screenshots in the folder. For the video, Copilot asks before installing Playwright (about 100 MB), and you need ffmpeg from the setup above. You end up with an MP4 and a GIF small enough to drag into a PR comment, an email or a Teams chat. This is only a trial run: don't point browser use at a client's test site until Nava IT has reviewed it and the client has agreed.
+
+**What you get.** A real run of practice 2, with the blank start cut, from [the example folder](../examples/copilot-uat-practice/):
+
+![GitHub's octocat/Hello-World repo: the page loads, scrolls to the README, opens the Issues tab and filters the list by searching for test.](../examples/copilot-uat-practice/uat-practice.gif)
+
+### Saving files where you want them
+
+A chat that isn't in a folder works in a hidden folder, `~/.copilot/chats/<date>/<random name>`, for example `2026-12-22/scaling-fishstick-d0948415`. The dot at the start hides it in Finder. Screenshots, scripts, videos and GIFs all land there.
+
+| Way | How | When |
+|---|---|---|
+| Start the chat in your own folder | Make a folder such as `Documents/Copilot/UAT`, add it in the Copilot app as a folder project, and start UAT chats from it. Copilot then works and saves in that folder | Best for regular use |
+| Say where in the prompt | Add a line: "Save every file in ~/Documents/Copilot/[story or page name]." | A one-off chat |
+| Move them afterwards | Ask Copilot: "Move the MP4, GIF and screenshots to ~/Documents/Copilot." | You forgot, or the chat is done |
+| Find the hidden folder | In Finder, press Cmd+Shift+G, type `~/.copilot/chats` and press Return. Cmd+Shift+. shows hidden files | Looking for an old file |
+
+There's no setting to change that hidden folder. We checked the app's settings file, GitHub's docs and the app's issues for version 1.8.0 on December 22, 2026. GitHub has open requests about these folders: [#5100](https://github.com/github/app/issues/5100) (meaningful folder names) and [#6638](https://github.com/github/app/issues/6638) (move chats into a folder project).
 
 ### 1. Write the test script
 
