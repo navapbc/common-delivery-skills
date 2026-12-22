@@ -109,6 +109,7 @@ bash "$SKILL/recorder/postprocess.sh" $D/demo.webm $D/demo.mp4 2 60
 
 - The recorder prints each step. If one fails, fix `steps.json` and run it again. This is quick.
 - For a slower, easier-to-follow video, use speed `1.5` or `1` instead of `2`.
+- The raw recording starts on a blank white frame, before the first page loads. `record.mjs` saves the time to cut in `demo.webm.start`, and `postprocess.sh` cuts it, so the MP4 and any GIF made from it open on the page. Check the first frame before you share it.
 - **Watch for real personal information** on any screen. If you see it, stop and tell the user.
 
 ### 3e. Clean up and report
