@@ -80,6 +80,12 @@ If you can drive a browser, such as Claude in Chrome or a built-in browser pane,
 - Record pass or fail per step in the results table. Take a screenshot when something fails.
 - Don't submit anything that sends real emails, payments or notifications unless the user confirms it's a test environment.
 
+**GitHub Copilot app:** the [GitHub Copilot Chrome extension](https://chromewebstore.google.com/detail/github-copilot/hblomdgalaelcilcdepgohfcogjiijhe) lets the Copilot app drive Chrome. It's a public preview, so the user's team checks with Nava IT and the client before using it on a project. Six ready-made prompts for a full run, from test script to sign-off, are in [`prompts/uat-testing.md`](https://github.com/navapbc/common-delivery-skills/blob/main/prompts/uat-testing.md#run-uat-in-chrome-with-the-github-copilot-app).
+
+### Recording the run
+
+If the user wants a video to share, use the [record demo skill](https://github.com/navapbc/common-delivery-skills/blob/main/skills/record-demo/SKILL.md) (Mode B) on the passing steps. It records an MP4 on their computer. For a pull request, also make a GIF. Keep each file under 10 MB, GitHub's limit for GIFs and for videos on free plans. Send the written steps with any recording, because a GIF has no captions.
+
 ## Output format
 
 Give each document as clean markdown tables that paste cleanly into Confluence, Google Docs or Excel. Offer CSV if they want to import test cases into a tool.

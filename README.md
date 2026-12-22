@@ -28,6 +28,9 @@ Everything here works with **Claude**, **GitHub Copilot**, **ChatGPT**, **Micros
 | I want to… | Open this prompt |
 | --- | --- |
 | Plan UAT, write test cases, check a page or log a bug | [prompts/uat-testing.md](prompts/uat-testing.md) |
+| Try UAT or accessibility with AI before a plan is agreed | [prompts/uat-testing.md](prompts/uat-testing.md#starting-points-for-a-team) |
+| Run UAT in Chrome with the GitHub Copilot app, and record it | [prompts/uat-testing.md](prompts/uat-testing.md#run-uat-in-chrome-with-the-github-copilot-app) |
+| Check a page's accessibility in Chrome with the GitHub Copilot app, and record it | [prompts/uat-testing.md](prompts/uat-testing.md#check-accessibility-with-the-github-copilot-app) |
 | Write a demo script and talk track for a client demo | [prompts/record-demo.md](prompts/record-demo.md) |
 | Work through research incentives step by step | [prompts/research-incentives.md](prompts/research-incentives.md) |
 
@@ -62,6 +65,8 @@ Everything here works with **Claude**, **GitHub Copilot**, **ChatGPT**, **Micros
 - [UAT skill demo](examples/uat-skill-demo/) is a 40-second video of the UAT skill writing a test script and catching a bug on a sample form. It also includes the sample form, so you can practice on it yourself.
 - [Record demo skill demo](examples/record-demo-skill-demo/) is a 58-second video, made with the skill itself, that goes from "record a demo of the apply form" to a demo script, a steps file, a local recording and the finished clip.
 - [Research incentives demo](examples/research-incentives-demo/) is a 57-second video of the incentives skill planning a made-up study. It builds the timeline and the Eden draft, holds a payment that would go past the W-9 cut-off, plans receipt dates and drafts participant emails.
+- [Copilot UAT practice run](examples/copilot-uat-practice/) is a 14-second video and GIF from the GitHub Copilot app's practice UAT run on a public GitHub repo, from the prompts in `prompts/uat-testing.md`.
+- [Copilot accessibility practice run](examples/copilot-a11y-practice/) is a 32-second video and GIF of the GitHub Copilot app tabbing through W3C's inaccessible demo page, with a caption naming each focus stop, from the accessibility prompts in `prompts/uat-testing.md`.
 
 There's more in [`resources/`](resources/):
 

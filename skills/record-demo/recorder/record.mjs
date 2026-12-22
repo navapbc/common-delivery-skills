@@ -31,8 +31,13 @@
 //
 // Each action is padded with a short, human-paced pause so the result does not
 // look like a jittery bot. The recorded video is saved to --out.
+//
+// Playwright starts recording as soon as the page opens, before the first URL
+// has loaded, so the raw video begins on a blank white frame. The recorder
+// writes how many seconds to cut to <out>.start, and postprocess.sh trims them,
+// so the finished video and its preview open on the page itself.
 
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { rename, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 
@@ -129,11 +134,15 @@ const context = await browser.newContext({
   ...(storageState ? { storageState } : {}),
   recordVideo: { dir: dirname(outPath), size: viewport },
 });
+const recordingStarted = Date.now(); // the video starts with the page
 const page = await context.newPage();
 
 let failed = null;
+let startSeconds = 0;
 try {
   await page.goto(baseUrl, { waitUntil: "load" }); // start at --url; steps can navigate elsewhere with `goto`
+  await sleep(150); // let the first paint reach the video
+  startSeconds = (Date.now() - recordingStarted) / 1000;
   await sleep(padBefore);
   for (const step of steps) {
     console.error(`▶ ${step.action} ${step.selector || step.text || step.path || step.to || ""}`.trim());
@@ -150,7 +159,8 @@ try {
     const recorded = await video.path();
     await mkdir(dirname(outPath), { recursive: true });
     await rename(recorded, outPath);
-    console.error(`Saved recording to ${outPath}`);
+    await writeFile(`${outPath}.start`, `${startSeconds.toFixed(2)}\n`);
+    console.error(`Saved recording to ${outPath} (postprocess.sh cuts the first ${startSeconds.toFixed(2)}s, before the page loaded)`);
   }
 }
 
