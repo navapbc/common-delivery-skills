@@ -46,6 +46,19 @@ Start by asking your first question.
 
 ---
 
+## Starting points for a team
+
+If a team's AI plan isn't agreed yet, start with these two practice runs. Each works on its own, uses a public demo site and needs no client data.
+
+| Starting point | What you get |
+| --- | --- |
+| [UAT practice run on GitHub](#try-it-first-a-practice-run-on-github) | A four-step test of a public repo, a results table, and a video and GIF ([example](../examples/copilot-uat-practice/)) |
+| [Accessibility practice run on a W3C demo](#try-it-first-a-practice-run-on-a-w3c-demo) | A keyboard pass of a page with problems on purpose, a results table, and a captioned video and GIF ([example](../examples/copilot-a11y-practice/)) |
+
+Share them as starting points while the plan is still a draft, and say plainly which parts are agreed and which aren't. A shared Copilot Space with the project's standards and documents makes a good third starting point; it isn't covered here.
+
+---
+
 ## Run UAT in Chrome with the GitHub Copilot app
 
 The GitHub Copilot app can drive Chrome through the [GitHub Copilot extension](https://chromewebstore.google.com/detail/github-copilot/hblomdgalaelcilcdepgohfcogjiijhe). It opens the test site, fills in forms, walks through a story and takes screenshots. These six prompts take one story from test script to a recording the client can watch. Run them in one Copilot app session, in order, and replace the parts in square brackets.
