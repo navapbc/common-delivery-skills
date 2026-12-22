@@ -26,3 +26,11 @@ Skills summarize Nava SOPs and outside standards so they're quicker to use. SOPs
 ## 5. Test sites first
 
 Run UAT checks and demo recordings on **staging or test** environments. Record from production only when your client has said it's OK and you're using test data.
+
+## 6. A person checks accessibility
+
+When AI helped build or change a screen, a person checks it before it's accepted. Automated checkers and AI-written code often miss focus order, heading structure, page landmarks and how a screen reader announces things. Those are the problems that Section 508 reviews catch by hand.
+
+- **On every change to a screen** (for developers, every pull request that changes the interface), someone uses it with a **keyboard only** and with a **screen reader**.
+- The UAT skill's [browser checks](../skills/uat-testing/references/browser-checks.md) explain how: K1 and K2 for the keyboard, C6 for the screen reader.
+- If nobody on the team is comfortable with a screen reader yet, ask the dev team to do that part. Don't skip it.
