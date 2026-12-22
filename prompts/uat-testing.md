@@ -140,6 +140,7 @@ Then give me a table: step, expected, what happened, Pass or Fail.
 ```text
 Now record the same four steps as a video. Browser use can't record, so use Playwright instead.
 Ask me before you install anything.
+Playwright starts recording before the first page loads, so cut any blank frames from the start. Check that the first frame of each file shows the page, not a white screen.
 Run it in a visible browser with slow motion so a viewer can follow, and pause about 1 second after each step.
 Save the video as uat-practice.mp4 (H.264, under 10 MB).
 Also make uat-practice.gif with ffmpeg (about 800px wide, under 10 MB).
@@ -184,6 +185,7 @@ Then group the reports so I can paste them into [Jira / GitHub issues].
 Use the record-demo skill from navapbc/common-delivery-skills, Mode B, to record the passing Must pass steps on the same test site.
 Ask me before installing anything. Let me sign in with the skill's login helper; never type the password. Delete the saved login file when you're done.
 Use a speed of 1 or 1.5 so the client can follow each step.
+Playwright starts recording before the first page loads, so cut any blank frames from the start. Check that the first frame of each file shows the page, not a white screen.
 Then use ffmpeg to also make a GIF under 10 MB, 10 frames a second, about 960 pixels wide, for previews in a pull request.
 Keep the MP4 under 10 MB too. Tell me each file's size and length. If a file is over 10 MB, shorten it or split it by scenario.
 If you can't use the skill, write a Playwright script that records video of the same steps instead.
