@@ -110,6 +110,44 @@ Playwright, the tool that records the browser, needs no download of its own: the
 
 Browser use can't sign in for you and doesn't record video. A person still does the keyboard-only and screen reader checks.
 
+### Try it first: a practice run on GitHub
+
+Before you use the prompts on a real story, try the tool on [octocat/Hello-World](https://github.com/octocat/Hello-World), GitHub's public test repo. It only reads pages, so it needs no sign-in and no real data.
+
+- **Get ready.** Open a Copilot app session in a new, empty folder, for example `uat-practice` on your Desktop. Allow `github.com` in the extension's site permissions.
+- **Stay signed out.** Use a Chrome profile that isn't signed in to GitHub. Copilot can act on any site where you're signed in.
+
+**Practice 1: run the test and take screenshots**
+
+```text
+Run a quick practice UAT test in Chrome. Don't sign in to anything, and don't click any button that creates, edits, stars, forks or follows.
+
+User story: As a visitor, I can find a project's README and its open issues.
+Site: https://github.com/octocat/Hello-World
+
+Steps:
+1. Open the site. Expected: the repo page loads and shows the file list.
+2. Scroll to the README. Expected: README text is visible.
+3. Click the "Issues" tab. Expected: a list of issues loads.
+4. Type "test" in the issues search box and press Enter. Expected: the list filters.
+
+Take a screenshot after each step and save it in this folder as step-1.png, step-2.png and so on.
+Then give me a table: step, expected, what happened, Pass or Fail.
+```
+
+**Practice 2: make the video and GIF**
+
+```text
+Now record the same four steps as a video. Browser use can't record, so use Playwright instead.
+Ask me before you install anything.
+Run it in a visible browser with slow motion so a viewer can follow, and pause about 1 second after each step.
+Save the video as uat-practice.mp4 (H.264, under 10 MB).
+Also make uat-practice.gif with ffmpeg (about 800px wide, under 10 MB).
+Tell me where both files are when you're done.
+```
+
+What to expect: Chrome opens and walks through the steps, and you get a pass/fail table and four screenshots in the folder. For the video, Copilot asks before installing Playwright (about 100 MB), and you need ffmpeg from the setup above. You end up with an MP4 and a GIF small enough to drag into a PR comment, an email or a Teams chat. This is only a trial run: don't point browser use at a client's test site until Nava IT has reviewed it and the client has agreed.
+
 ### 1. Write the test script
 
 ```text
